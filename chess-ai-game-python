@@ -1,0 +1,79 @@
+import random
+board = [
+    ["R", "K", "Q", "R"],
+    [".", ".", ".", "."],
+    [".", ".", ".", "."],
+    ["r", "k", "q", "r"]
+]
+def display():
+    print("\nChess Board:")
+    for row in board:
+        print(" ".join(row))
+def player_move():
+    print("\nYour turn (White)")
+    r1 = int(input("Enter starting row (0-3): "))
+    c1 = int(input("Enter starting column (0-3): "))
+    r2 = int(input("Enter ending row (0-3): "))
+    c2 = int(input("Enter ending column (0-3): "))
+    if (0 <= r1 < 4 and 0 <= c1 < 4 and
+        0 <= r2 < 4 and 0 <= c2 < 4):
+        if board[r1][c1].isupper():
+            board[r2][c2] = board[r1][c1]
+            board[r1][c1] = "."
+        else:
+            print("Choose your own piece!")
+    else:
+        print("Invalid position!")
+def ai_move():
+    print("\nComputer is thinking...")
+    moves = []
+    for r in range(4):
+        for c in range(4):
+            if board[r][c].islower():
+                for x in range(4):
+                    for y in range(4):
+                        if board[x][y].isupper() or board[x][y] == ".":
+                            if (x, y) != (r, c):
+                                moves.append((r, c, x, y))
+    if moves:
+        r1, c1, r2, c2 = random.choice(moves)
+        board[r2][c2] = board[r1][c1]
+        board[r1][c1] = "."
+        print("Computer moved!")
+print("WELCOME TO CHESS AI GAME")
+print("Uppercase = Player")
+print("Lowercase = Computer")
+display()
+for turn in range(5):
+    player_move()
+    display()
+    ai_move()
+    display()
+print("\nGAME OVER!")
+print("Thanks for playing!")
+
+OUTPUT:
+WELCOME TO CHESS AI GAME
+Uppercase = Player
+Lowercase = Computer
+
+Chess Board:
+R K Q R
+. . . .
+. . . .
+r k q r
+
+Your turn (White)
+Enter starting row (0-3): 0
+Enter starting column (0-3): 0
+Enter ending row (0-3): 1
+Enter ending column (0-3): 0
+
+Chess Board:
+. K Q R
+R . . .
+. . . .
+r k q r
+
+Computer is thinking...
+Computer moved!
